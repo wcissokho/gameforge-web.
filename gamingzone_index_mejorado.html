@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GamingZone - Tu mundo de videojuegos</title>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background: #121212;
+    color: #eee;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  header {
+    background: #1f1f1f;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    color: #00d8ff;
+    font-weight: 700;
+    font-size: 1.8rem;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  nav a:first-child {
+    margin-left: 0;
+  }
+  nav a:hover {
+    color: #00d8ff;
+  }
+  .hero {
+    background: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00d8ff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px #000;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+  .games {
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .game-card {
+    background: #1f1f1f;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 1 1 300px;
+    box-shadow: 0 0 10px #00d8ff50;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    max-width: 350px;
+  }
+  .game-card:hover {
+    transform: scale(1.05);
+  }
+  .game-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .game-content {
+    padding: 15px;
+  }
+  .game-content h3 {
+    color: #00d8ff;
+    margin-bottom: 10px;
+  }
+  .game-content p {
+    font-size: 0.9rem;
+    color: #ccc;
+  }
+  .news {
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #00d8ff50;
+  }
+  .news h2 {
+    color: #00d8ff;
+    margin-bottom: 15px;
+  }
+  .news-item {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+  }
+  .news-item:last-child {
+    border: none;
+  }
+  .news-item h4 {
+    color: #eee;
+    margin-bottom: 6px;
+  }
+  .news-item p {
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+  footer {
+    background: #111;
+    padding: 15px 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  footer a {
+    color: #00d8ff;
+    margin: 0 10px;
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+  #juegos-gratis h2 {
+    color: #00d8ff;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  #juegos-gratis article {
+    flex-direction: column;
+    height: auto;
+    margin-bottom: 30px;
+  }
+  #juegos-gratis iframe {
+    width: 100%;
+    height: 280px;
+    border: none;
+    border-radius: 8px;
+  }
+  /* Lazy load placeholder styling */
+  .iframe-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #00d8ff50;
+    background: #000;
+  }
+  .iframe-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  @media (max-width: 768px) {
+    header {
+      justify-content: center;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    .games {
+      flex-direction: column;
+      gap: 35px;
+      align-items: center;
+    }
+    .game-card {
+      max-width: 100%;
+      flex: 1 1 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GamingZone</h1>
+  <nav>
+    <a href="#juegos">Juegos</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero">
+  Bienvenido a GamingZone
+</section>
+
+<div class="container">
+
+  <section id="juegos" class="games">
+    <article class="game-card">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_1ac66a63af4447f41c08bcaa00a47f09532af0af.600x338.jpg" alt="The Witcher 3" />
+      <div class="game-content">
+        <h3>The Witcher 3</h3>
+        <p>Una aventura épica en un mundo abierto lleno de magia y monstruos. Descubre la historia de Geralt de Rivia.</p>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_3dff5766a01c4ec6c258e0730bf77d43c26c3307.600x338.jpg" alt="CS:GO" />
+      <div class="game-content">
+        <h3>Counter-Strike: Global Offensive</h3>
+        <p>Un shooter competitivo con acción intensa y estrategia. Forma tu equipo y domina el campo de batalla.</p>
+      </div>
+    </article>
+
+    <article class="game-card">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/578080/ss_37c3bc9f8e495e5e0f7f32769117485ee8e12b3a.600x338.jpg" alt="PLAYERUNKNOWN'S BATTLEGROUNDS" />
+      <div class="game-content">
+        <h3>PUBG</h3>
+        <p>Un battle royale con acción a gran escala. Sobrevive, encuentra armas y sé el último en pie.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="juegos-gratis" style="margin-top: 50px;">
+    <h2>Juega Gratis Aquí</h2>
+
+    <article class="game-card">
+      <h3>3D Cube Runner</h3>
+      <div class="iframe-wrapper" data-src="https://crazygames.com/embed/3d-cube-runner"></div>
+    </article>
+
+    <article class="game-card">
+      <h3>Basketball Stars</h3>
+      <div class="iframe-wrapper" data-src="https://crazygames.com/embed/basketball-stars"></div>
+    </article>
+
+    <article class="game-card">
+      <h3>Moto X3M</h3>
+      <div class="iframe-wrapper" data-src="https://crazygames.com/embed/moto-x3m"></div>
+    </article>
+  </section>
+
+  <section id="noticias" class="news">
+    <h2>Últimas Noticias</h2>
+    <article class="news-item">
+      <h4>GamingZone lanza su app móvil</h4>
+      <p>Ahora podrás disfrutar de nuestras noticias y reseñas en tu móvil. ¡Descárgala gratis!</p>
+    </article>
+    <article class="news-item">
+      <h4>Evento especial de eSports</h4>
+      <p>El torneo anual se celebrará en octubre con premios increíbles y transmisión en vivo.</p>
+    </article>
+    <article class="news-item">
+      <h4>Nuevo parche para The Witcher 3</h4>
+      <p>Mejoras en rendimiento y contenido extra que harán tu experiencia aún mejor.</p>
+    </article>
+  </section>
+
+</div>
+
+<footer id="contacto">
+  Síguenos en 
+  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a> | 
+  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a> | 
+  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+</footer>
+
+<script>
+  // Lazy load iframes cuando están visibles
+  document.addEventListener('DOMContentLoaded', function() {
+    const iframesWrappers = document.querySelectorAll('.iframe-wrapper');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          const div = entry.target;
+          const src = div.getAttribute('data-src');
+          if(src && !div.querySelector('iframe')) {
+            const iframe = document.createElement('iframe');
+            iframe.src = src;
+            iframe.allowFullscreen = true;
+            iframe.sandbox = "allow-scripts allow-same-origin allow-forms";
+            div.appendChild(iframe);
+          }
+          observer.unobserve(div);
+        }
+      });
+    }, {
+      rootMargin: '200px',
+      threshold: 0.1
+    });
+
+    iframesWrappers.forEach(wrapper => observer.observe(wrapper));
+  });
+</script>
+
+</body>
+</html>
